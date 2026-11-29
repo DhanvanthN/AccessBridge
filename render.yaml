@@ -1,0 +1,36 @@
+services:
+  - type: web
+    name: accessbridge-api
+    runtime: python
+    plan: free
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt && playwright install chromium --with-deps
+    startCommand: alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: ENVIRONMENT
+        value: production
+      - key: DEBUG
+        value: "false"
+      - key: SCAN_ALLOW_PRIVATE_TARGETS
+        value: "false"
+      - key: SCAN_SAFE_MODE
+        value: "true"
+      - key: SCAN_RESTRICT_PORTS
+        value: "true"
+      - key: SCAN_ALLOWED_HOSTS
+        value: example.com,www.w3.org,www.deque.com
+      - key: JWT_SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        sync: false
+      - key: DATABASE_URL_SYNC
+        sync: false
+      - key: CORS_ORIGINS
+        sync: false
+      - key: SCAN_TIMEOUT_SECONDS
+        value: "90"
+      - key: MAX_CONCURRENT_SCANS_GLOBAL
+        value: "2"
+      - key: MAX_QUEUED_SCANS
+        value: "40"

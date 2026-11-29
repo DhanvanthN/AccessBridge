@@ -1,0 +1,70 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+venv/
+.venv/
+env/
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+.tox/
+
+# Node
+node_modules/
+frontend/dist/
+*.local
+
+# Env & secrets — keep committed *.example files
+.env
+.env.*
+!.env.example
+!**/.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa
+id_ed25519
+credentials.json
+secrets.json
+
+# Local databases (contain user emails, password hashes, scan history)
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+
+# Local scan / validation artifacts
+validation_scan_output.json
+playwright-report/
+test-results/
+.playwright/
+ms-playwright/
+
+# Generated PDFs (keep docs/samples)
+*.pdf
+!docs/samples/
+!docs/samples/**
+
+# IDE / OS
+.idea/
+.vscode/
+.cursor/
+*.swp
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/

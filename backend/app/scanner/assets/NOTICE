@@ -1,0 +1,12 @@
+axe-core 4.10.2
+Copyright (c) 2015 - 2024 Deque Systems, Inc.
+
+This directory contains an unmodified copy of axe.min.js from Deque Systems.
+
+License: Mozilla Public License, version 2.0
+Full license text: docs/third-party/MPL-2.0.txt
+Source: https://github.com/dequelabs/axe-core/tree/v4.10.2
+
+This Source Code Form is subject to the terms of the Mozilla Public
+License, v. 2.0. If a copy of the MPL was not distributed with this
+file, You can obtain one at https://mozilla.org/MPL/2.0/.

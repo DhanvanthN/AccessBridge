@@ -1,0 +1,2 @@
+docs/samples/*.pdf binary
+*.min.js text eol=lf
