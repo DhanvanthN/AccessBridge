@@ -13,16 +13,16 @@ Do **not** disable `SCAN_SAFE_MODE` on Render unless the scanner has **network-l
 | `ENVIRONMENT` | `production` |
 | `DEBUG` | `false` |
 | `JWT_SECRET_KEY` | Random ≥32 chars (Render `generateValue`) |
-| `DATABASE_URL` | Supabase **transaction pooler** URI with `postgresql+asyncpg://` |
-| `DATABASE_URL_SYNC` | Same host with `postgresql+psycopg://` for Alembic |
-| `CORS_ORIGINS` | Exact Vercel origin, e.g. `https://your-app.vercel.app` |
+| `DATABASE_URL` | Supabase **Session Pooler** URI with `postgresql+asyncpg://` (port **5432**, `ssl=require`) |
+| `DATABASE_URL_SYNC` | Same Session Pooler host/user/password with `postgresql+psycopg://` and `sslmode=require` |
+| `CORS_ORIGINS` | Exact Vercel origin, e.g. `https://your-app.vercel.app` (required in production) |
 | `SCAN_ALLOW_PRIVATE_TARGETS` | `false` |
 | `SCAN_SAFE_MODE` | `true` |
 | `SCAN_ALLOWED_HOSTS` | Comma-separated public hosts you intend to demo |
 | `SCAN_TIMEOUT_SECONDS` | `90` |
-| `MAX_CONCURRENT_SCANS_GLOBAL` | `2` |
+| `MAX_CONCURRENT_SCANS_GLOBAL` | `1` on Render free (512 MB) |
 
-Supabase: use the pooled port (typically `6543`) for the app URL and disable prepared statements if the pooler requires it (`?sslmode=require`).
+Supabase: use the **Session Pooler** (port **5432**, username `postgres.<project-ref>`). Do **not** use the Transaction Pooler (port `6543`) with this SQLAlchemy ORM. URL-encode special characters in the password. Direct `db.*.supabase.co` hostnames may fail DNS on some networks; Session Pooler is the supported path.
 
 ### Frontend (Vercel)
 
@@ -33,16 +33,16 @@ Supabase: use the pooled port (typically `6543`) for the app URL and disable pre
 ## Steps (₹0 Hobby/Free)
 
 1. Create a **Supabase** free project. Copy the URI. Run `alembic upgrade head` (also runs on Render start).
-2. Create a **Render** Web Service from this repo, root `backend`, using `render.yaml`. Set `DATABASE_*` and `CORS_ORIGINS`. Confirm `/api/v1/health`.
-3. Confirm Chromium: Render build must log `playwright install chromium --with-deps`. If Chromium is missing, scans fail — that is an environment issue, not a fake success.
+2. Create a **Render** Web Service from this repo using `render.yaml` (**Docker** runtime, context `backend/`). Set `DATABASE_*` and `CORS_ORIGINS`. Confirm `/api/v1/health`.
+3. Confirm Chromium: the Docker build must log `playwright install --with-deps chromium`. If Chromium is missing, scans fail — that is an environment issue, not a fake success.
 4. Create a **Vercel** Hobby project at the repo root (or `frontend/`). Set `VITE_API_BASE_URL`. Redeploy after env changes.
 5. Sign up in the UI, scan **only allowlisted hosts**.
 
 Render free instances sleep. The first request after idle can take a minute. Background scan jobs die if the instance sleeps mid-scan.
 
-## If Playwright is not viable on Render free
+## Playwright / Chromium
 
-Use the Dockerfile on a free container host that allows Chromium, or keep the API on Render and accept that scanning will fail until Chromium is present. Do not claim the scanner works in production without a successful Chromium launch log.
+The API image installs Chromium in `backend/Dockerfile`. Do not claim scans work on Render until a container (or Render) log shows Chromium actually launching.
 
 ## Paid services
 

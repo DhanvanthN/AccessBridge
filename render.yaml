@@ -1,13 +1,14 @@
 services:
   - type: web
     name: accessbridge-api
-    runtime: python
+    runtime: docker
     plan: free
-    rootDir: backend
-    buildCommand: pip install -r requirements.txt && playwright install chromium --with-deps
-    startCommand: alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
     healthCheckPath: /api/v1/health
     envVars:
+      - key: PYTHONUNBUFFERED
+        value: "1"
       - key: ENVIRONMENT
         value: production
       - key: DEBUG
@@ -31,6 +32,8 @@ services:
       - key: SCAN_TIMEOUT_SECONDS
         value: "90"
       - key: MAX_CONCURRENT_SCANS_GLOBAL
-        value: "2"
+        value: "1"
+      - key: MAX_CONCURRENT_SCANS_PER_USER
+        value: "1"
       - key: MAX_QUEUED_SCANS
         value: "40"

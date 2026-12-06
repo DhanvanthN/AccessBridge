@@ -17,7 +17,8 @@ target_metadata = Base.metadata
 
 settings = get_settings()
 sync_url = os.getenv("DATABASE_URL_SYNC", settings.database_url_sync)
-config.set_main_option("sqlalchemy.url", sync_url)
+# ConfigParser treats % as interpolation; %% is restored to % on read.
+config.set_main_option("sqlalchemy.url", sync_url.replace("%", "%%"))
 
 
 def run_migrations_offline() -> None:

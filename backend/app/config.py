@@ -60,6 +60,19 @@ class Settings(BaseSettings):
                 raise ValueError("SCAN_ALLOW_PRIVATE_TARGETS must be false in production")
             if self.debug:
                 raise ValueError("DEBUG must be false in production")
+            if not self.database_url.startswith("postgresql"):
+                raise ValueError("Production DATABASE_URL must be a PostgreSQL URL")
+            if "+asyncpg" not in self.database_url:
+                raise ValueError("Production DATABASE_URL must use the asyncpg driver")
+            if not self.database_url_sync.startswith("postgresql"):
+                raise ValueError("Production DATABASE_URL_SYNC must be a PostgreSQL URL")
+            if "+psycopg" not in self.database_url_sync:
+                raise ValueError("Production DATABASE_URL_SYNC must use the psycopg driver")
+            origins = self.cors_origin_list
+            if not origins or all(
+                o.startswith("http://localhost") or o.startswith("http://127.0.0.1") for o in origins
+            ):
+                raise ValueError("Production CORS_ORIGINS must include the public frontend origin")
             object.__setattr__(self, "scan_restrict_ports", True)
             if not self.scan_safe_mode and not self.scan_allowed_host_list:
                 # Default production to safe mode when unrestricted scanning is not explicitly configured.

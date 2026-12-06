@@ -65,6 +65,9 @@ class AccessibilityScanEngine:
 
         try:
             playwright = await async_playwright().start()
+            # no-sandbox + disable-dev-shm-usage are required in typical Linux
+            # containers (including Render) where /dev/shm is small and the
+            # sandbox user namespace is unavailable.
             browser = await playwright.chromium.launch(
                 headless=True,
                 args=[

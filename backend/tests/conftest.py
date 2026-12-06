@@ -7,14 +7,14 @@ import pytest_asyncio
 from httpx import ASGITransport, AsyncClient
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
 
-os.environ.setdefault("JWT_SECRET_KEY", "test-secret-key-for-pytest-only")
-os.environ.setdefault("ENVIRONMENT", "test")
-os.environ.setdefault("DEBUG", "true")
-os.environ.setdefault("DATABASE_URL", "sqlite+aiosqlite:///./test.db")
-os.environ.setdefault("DATABASE_URL_SYNC", "sqlite:///./test.db")
-os.environ.setdefault("SCAN_ALLOW_PRIVATE_TARGETS", "true")
-os.environ.setdefault("SCAN_SAFE_MODE", "false")
-os.environ.setdefault("RATE_LIMIT_PER_MINUTE", "10000")
+os.environ["JWT_SECRET_KEY"] = "test-secret-key-for-pytest-only"
+os.environ["ENVIRONMENT"] = "test"
+os.environ["DEBUG"] = "true"
+os.environ["DATABASE_URL"] = "sqlite+aiosqlite:///./test.db"
+os.environ["DATABASE_URL_SYNC"] = "sqlite:///./test.db"
+os.environ["SCAN_ALLOW_PRIVATE_TARGETS"] = "true"
+os.environ["SCAN_SAFE_MODE"] = "false"
+os.environ["RATE_LIMIT_PER_MINUTE"] = "10000"
 
 from app.config import get_settings
 
